@@ -1,23 +1,23 @@
 # MCSheng's Profile
 
-我的个人主页，使用 HTML + CSS + JavaScript 编写，通过 Cloudflare Workers 静态资源部署，并绑定自定义域名。
+My personal homepage, built with HTML + CSS + JavaScript, deployed via Cloudflare Workers Static Assets, and connected to a custom domain.
 
-- 🌐 线上地址：https://mcsheng.dpdns.org/
-- ⚡ Workers 地址：https://my-cloudflare-pages.mcsheng.workers.dev/
-- 📦 仓库：https://github.com/MCSheng-1/my_Cloudflare_pages
+- 🌐 Live Site: https://mcsheng.dpdns.org/
+- ⚡ Workers URL: https://my-cloudflare-pages.mcsheng.workers.dev/
+- 📦 Repository: https://github.com/MCSheng-1/my_Cloudflare_pages
 
-## 功能
+## Features
 
-- 浅色 / 深色模式切换，自动记住选择
-- 英文 / 中文切换，自动记住选择
-- 响应式单页布局
-- 外部徽章与 Typing SVG 动态展示
+- Light / Dark mode toggle with saved preference
+- English / Chinese language toggle with saved preference
+- Responsive single-page layout
+- Dynamic external badges and Typing SVG
 
-## 部署
+## Deployment
 
-仓库根目录包含：
+Files in the repository root:
 
-- `index.html`：个人主页页面
-- `wrangler.jsonc`：Cloudflare Workers 静态资源配置
+- `index.html` — personal homepage
+- `wrangler.jsonc` — Cloudflare Workers static asset configuration
 
-Cloudflare Workers 会自动检测 GitHub 仓库更新并重新部署。
+Cloudflare Workers automatically detects updates to the GitHub repository and redeploys.
