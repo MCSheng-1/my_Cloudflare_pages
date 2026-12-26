@@ -4,6 +4,7 @@ My personal homepage, built with HTML + CSS + JavaScript, deployed via Cloudflar
 
 - 🌐 Live Site: https://mcsheng.dpdns.org/
 - ⚡ Workers URL: https://my-cloudflare-pages.mcsheng.workers.dev/
+- 🐱 GitHub Pages URL：https://mcsheng-1.github.io/my_Cloudflare_pages/
 - 📦 Repository: https://github.com/MCSheng-1/my_Cloudflare_pages
 
 ## Features
