@@ -28,6 +28,7 @@
       navAriaLabel: "Primary navigation",
       navAbout: "About",
       navWorks: "Works",
+      navMoments: "Moments",
       navBlog: "Blog",
       blogPageTitle: "Blog | MCSheng",
       blogMetaDescription: "Notes, solutions, and formula derivations by MCSheng.",
@@ -35,6 +36,17 @@
       blogPostsLabel: "posts",
       blogReadMore: "Read post",
       blogBack: "Back to blog",
+      momentsPageTitle: "Moments | MCSheng",
+      momentsMetaDescription: "Short updates, thoughts, and moments from MCSheng.",
+      momentsTitle: "Moments",
+      momentsSubtitle: "Share life, anytime, anywhere",
+      momentsCountOne: "moment",
+      momentsCountMany: "moments",
+      momentsLoadMore: "Load more",
+      momentsEmpty: "No moments yet.",
+      momentsRelatedPost: "Related post",
+      momentsShareLabel: "Link",
+      momentsImagesLabel: "Images attached to this moment",
       paginationLabel: "Pagination",
       paginationPrev: "Previous",
       paginationNext: "Next",
@@ -94,6 +106,7 @@
       navAriaLabel: "主导航",
       navAbout: "关于",
       navWorks: "作品",
+      navMoments: "动态",
       navBlog: "博客",
       blogPageTitle: "博客 | MCSheng",
       blogMetaDescription: "MCSheng 的题解、学习笔记与公式推导。",
@@ -101,6 +114,17 @@
       blogPostsLabel: "篇文章",
       blogReadMore: "阅读全文",
       blogBack: "返回博客",
+      momentsPageTitle: "动态 | MCSheng",
+      momentsMetaDescription: "MCSheng 的简短近况、想法与生活瞬间。",
+      momentsTitle: "动态",
+      momentsSubtitle: "随时随地，分享生活",
+      momentsCountOne: "条",
+      momentsCountMany: "条",
+      momentsLoadMore: "加载更多",
+      momentsEmpty: "还没有动态。",
+      momentsRelatedPost: "相关文章",
+      momentsShareLabel: "链接",
+      momentsImagesLabel: "这条动态的图片",
       paginationLabel: "分页导航",
       paginationPrev: "上一页",
       paginationNext: "下一页",
@@ -220,6 +244,40 @@
     menuButton.title = label;
   }
 
+  function formatMomentDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+
+    const locale = state.lang === "zh" ? "zh-CN" : "en-US";
+    const datePart = new Intl.DateTimeFormat(locale, {
+      year: "numeric",
+      month: state.lang === "zh" ? "long" : "short",
+      day: "numeric",
+    }).format(date);
+    const timePart = new Intl.DateTimeFormat(locale, {
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    }).format(date);
+    return `${datePart} ${timePart}`;
+  }
+
+  function updateMomentText(dict) {
+    if (page !== "moments") return;
+
+    document.querySelectorAll("[data-moment-date]").forEach((element) => {
+      const value = element.getAttribute("datetime");
+      if (value) element.textContent = formatMomentDate(value);
+    });
+
+    document.querySelectorAll("[data-moment-count]").forEach((element) => {
+      const count = Number(element.dataset.momentCount) || 0;
+      const label =
+        state.lang === "zh" || count !== 1 ? dict.momentsCountMany : dict.momentsCountOne;
+      element.textContent = `${count} ${label}`;
+    });
+  }
+
   function applyLanguage() {
     const dict = i18n[state.lang];
     document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
@@ -229,6 +287,9 @@
     } else if (page === "blog-index") {
       document.title = dict.blogPageTitle;
       if (metaDescription) metaDescription.setAttribute("content", dict.blogMetaDescription);
+    } else if (page === "moments") {
+      document.title = dict.momentsPageTitle;
+      if (metaDescription) metaDescription.setAttribute("content", dict.momentsMetaDescription);
     }
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -252,6 +313,7 @@
       }
     });
 
+    updateMomentText(dict);
     langButton.setAttribute("aria-label", dict.langButtonAria);
     langButton.title = dict.langButtonAria;
     refreshCopyButtons();

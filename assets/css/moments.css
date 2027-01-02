@@ -1,0 +1,312 @@
+/*
+ * MCSheng's Moments timeline. The feed layout follows the public Moments
+ * design at lailai.one (MIT); all wording and content are MCSheng's own.
+ */
+
+body[data-page="moments"] {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.moments-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 2rem;
+  padding-bottom: var(--lk-page-padding-block);
+}
+
+.moments-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--lk-color-emphasis-200);
+}
+
+.moments-hero-copy {
+  min-width: 0;
+}
+
+.moments-title {
+  margin: 0;
+  color: var(--lk-heading-color);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.moments-subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--lk-color-emphasis-700);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.moments-count {
+  flex: none;
+  color: var(--lk-color-emphasis-700);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.moment {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--lk-color-emphasis-200);
+}
+
+.moment[hidden] {
+  display: none;
+}
+
+.moment-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--lk-color-emphasis-100);
+  object-fit: cover;
+}
+
+.moment-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+  padding-top: 0.5rem;
+}
+
+.moment-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  min-width: 0;
+}
+
+.moment-author {
+  color: var(--lk-heading-color);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.moment-date {
+  color: var(--lk-color-emphasis-700);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.moment-content {
+  margin: 0;
+  color: var(--lk-font-color-base);
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.moment-gallery {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.moment-gallery:focus-visible {
+  border-radius: var(--lk-radius-sm);
+  outline: 2px solid var(--lk-color-primary);
+  outline-offset: 4px;
+}
+
+.moment-gallery img {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
+  border-radius: var(--lk-radius-md);
+  background: var(--lk-color-emphasis-100);
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+
+.moment-context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+  color: var(--lk-color-emphasis-700);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.moment-context-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.moment-context-item .icon {
+  font-size: 0.95rem;
+  color: var(--lk-color-emphasis-600);
+}
+
+.moment-attachment {
+  display: block;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--lk-color-emphasis-200);
+  border-radius: var(--lk-radius-md);
+  background: var(--lk-color-emphasis-100);
+  color: var(--lk-font-color-base);
+  transition:
+    background-color var(--lk-transition),
+    border-color var(--lk-transition),
+    color var(--lk-transition);
+}
+
+.moment-attachment:hover {
+  border-color: var(--lk-color-primary);
+  background: var(--lk-color-primary-soft);
+  color: var(--lk-color-primary-label);
+  text-decoration: none;
+}
+
+.moment-attachment-kicker {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--lk-color-emphasis-700);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.moment-attachment:hover .moment-attachment-kicker {
+  color: var(--lk-color-primary-label);
+}
+
+.moment-attachment-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.moment-attachment-description {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--lk-color-emphasis-700);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.moments-empty {
+  margin: 0;
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--lk-color-emphasis-200);
+  color: var(--lk-color-emphasis-700);
+  text-align: center;
+}
+
+.moments-more {
+  display: flex;
+  justify-content: center;
+  padding-block: 1.75rem 0.5rem;
+}
+
+.moments-load-more {
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--lk-color-emphasis-700);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  transition:
+    color var(--lk-transition),
+    transform var(--lk-transition);
+}
+
+.moments-load-more:hover {
+  color: var(--lk-color-primary);
+}
+
+.moments-load-more:active {
+  transform: scale(0.97);
+}
+
+.moments-load-more:focus-visible {
+  color: var(--lk-color-primary);
+  outline: none;
+  border-radius: 6px;
+  box-shadow: var(--lk-focus-ring);
+}
+
+.moments-load-more[hidden] {
+  display: none;
+}
+
+@media (max-width: 996px) {
+  .moments-main {
+    padding: 1rem;
+    padding-bottom: var(--lk-page-padding-block);
+  }
+}
+
+@media (max-width: 480px) {
+  .moments-hero {
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+  }
+
+  .moments-title {
+    font-size: 1.5rem;
+  }
+
+  .moments-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .moments-count {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .moment {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+  }
+
+  .moment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .moment-body {
+    padding-top: 0.35rem;
+  }
+
+  .moment-attachment {
+    padding: 0.75rem 0.85rem;
+  }
+}

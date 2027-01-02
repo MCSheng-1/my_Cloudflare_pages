@@ -623,13 +623,12 @@ button {
   --link-card-accent: #2196f3;
 }
 
+.card-nav--moments {
+  --link-card-accent: #37a93c;
+}
+
 .card-nav--blog {
   --link-card-accent: #f44336;
-  grid-column: span 2;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1rem;
 }
 
 .card-nav-icon {
@@ -667,19 +666,6 @@ button {
 .card-nav:focus-visible .card-nav-arrow {
   opacity: 1;
   transform: translate(0, 0);
-}
-
-.card-nav--blog .card-nav-arrow {
-  position: static;
-  margin-left: auto;
-  opacity: 0.55;
-  transform: none;
-}
-
-.card-nav--blog:hover .card-nav-arrow,
-.card-nav--blog:focus-visible .card-nav-arrow {
-  opacity: 1;
-  transform: translate(2px, -2px);
 }
 
 .details {
@@ -879,15 +865,7 @@ button {
     grid-column: span 1;
   }
 
-  .card-nav--blog {
-    grid-column: span 1;
-  }
-
   .card-nav-arrow {
-    opacity: 1;
-  }
-
-  .card-nav--blog .card-nav-arrow {
     opacity: 1;
   }
 }

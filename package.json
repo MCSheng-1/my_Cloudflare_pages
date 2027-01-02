@@ -5,7 +5,9 @@
   "license": "UNLICENSED",
   "description": "MCSheng's personal homepage and handwritten Markdown blog.",
   "scripts": {
-    "blog:build": "node scripts/build-blog.mjs"
+    "blog:build": "node scripts/build-blog.mjs",
+    "moments:build": "node scripts/build-moments.mjs",
+    "build": "npm run blog:build && npm run moments:build"
   },
   "devDependencies": {
     "katex": "0.19.6",

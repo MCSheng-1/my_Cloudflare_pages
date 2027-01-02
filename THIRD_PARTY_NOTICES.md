@@ -25,6 +25,7 @@ The following design elements and implementation details were adapted or reused:
 - the frosted navigation bar, card hierarchy, badge treatment, accent colors, and typography scale;
 - the typewriter identity interaction and the idea of a live local-time row;
 - the blog pagination control, including its numbered-page, ellipsis, and previous/next arrow pattern;
+- the Moments feed's avatar-and-timeline layout, header with entry count, and the 15-entry button/scroll loading pattern, rewritten here for this site's plain HTML and CSS;
 - the `@lailai0916/ui` design-system integration and theme tokens.
 
 Except for the unmodified theme stylesheet listed below, the page implementation was
@@ -115,7 +116,8 @@ inline; the surrounding traffic-light window chrome is site-authored CSS.
 
 The Gravatar avatar in [`assets/img/gravatar.png`](assets/img/gravatar.png), associated with
 MCSheng's contact email, the page copy, the project description, the original cppGame
-project, and the blog posts in [`blog/posts/`](blog/posts/) remain MCSheng's own material. No
-license is granted here over that material, and the project as a whole is not relicensed
-under a single open-source license. Each third-party component remains available under the
-license listed above.
+project, the blog posts in [`blog/posts/`](blog/posts/), and the Moments entries in
+[`moments/data.json`](moments/data.json) remain MCSheng's own material. No license is granted
+here over that material, and the project as a whole is not relicensed under a single
+open-source license. Each third-party component remains available under the license listed
+above.

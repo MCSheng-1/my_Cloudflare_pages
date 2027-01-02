@@ -12,29 +12,21 @@ import remarkRehype from 'remark-rehype';
 import { bundledThemes } from 'shiki';
 import { unified } from 'unified';
 
+import {
+  escapeHtml,
+  renderSiteFooter,
+  renderSiteHead,
+  renderSiteHeader,
+} from './site-chrome.mjs';
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BLOG_DIR = path.join(ROOT, 'blog');
 const POSTS_DIR = path.join(BLOG_DIR, 'posts');
 const KATEX_SOURCE = path.join(ROOT, 'node_modules', 'katex', 'dist');
 const KATEX_DESTINATION = path.join(ROOT, 'assets', 'vendor', 'katex');
 
-const SITE_NAME = 'MCSheng';
-const SOURCE_REPOSITORY = 'https://github.com/MCSheng-1/OwnWeb';
 const MAX_EXCERPT_LENGTH = 112;
 const POSTS_PER_PAGE = 10;
-
-const escapeHtml = (value) =>
-  String(value).replace(
-    /[&<>"']/g,
-    (character) =>
-      ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      })[character]
-  );
 
 const stripInlineMarkdown = (value) =>
   value
@@ -346,124 +338,6 @@ async function loadPosts() {
   return posts.sort((a, b) => Number(b.id) - Number(a.id));
 }
 
-function renderHead({ title, description, root = '../', katexCss = false }) {
-  return `<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${escapeHtml(title)}</title>
-    <meta id="metaDescription" name="description" content="${escapeHtml(description)}">
-    <meta name="author" content="${SITE_NAME}">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ffffff">
-    <link rel="icon" href="${root}assets/img/gravatar.png" type="image/png">
-
-    <!-- Restore the saved appearance before the stylesheet paints. -->
-    <script>
-        (() => {
-            try {
-                const savedTheme = localStorage.getItem("theme");
-                const theme = savedTheme === "light" || savedTheme === "dark"
-                    ? savedTheme
-                    : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-                document.documentElement.dataset.theme = theme;
-                if (localStorage.getItem("lang") === "zh") {
-                    document.documentElement.lang = "zh-CN";
-                }
-            } catch {
-                // Storage may be unavailable; the default light English page still works.
-            }
-        })();
-    </script>
-
-    <link rel="preload" href="${root}assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="${root}assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="${root}assets/vendor/laikit/theme.css">
-    <link rel="stylesheet" href="${root}assets/css/site.css">${
-      katexCss
-        ? `\n    <link rel="stylesheet" href="${root}assets/vendor/katex/katex.min.css">`
-        : ''
-    }
-    <link rel="stylesheet" href="${root}assets/css/blog.css">
-    <script src="${root}assets/js/site.js" defer></script>
-</head>`;
-}
-
-function renderHeader(root, activePage) {
-  const isBlog = activePage === 'blog';
-  return `    <header class="site-header" id="siteHeader">
-        <nav class="nav" aria-label="Primary navigation" data-i18n-aria-label="navAriaLabel">
-            <button class="icon-button menu-button"
-                    id="menuButton"
-                    type="button"
-                    aria-controls="siteNav"
-                    aria-expanded="false"
-                    aria-label="Open navigation"
-                    title="Open navigation">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <use href="${root}assets/icons.svg#icon-menu"></use>
-                </svg>
-            </button>
-
-            <a class="brand" href="${root}index.html">
-                <img class="brand-logo" src="${root}assets/img/gravatar.png" alt="" width="32" height="32">
-                <span data-i18n="brand">MCSheng's Home</span>
-            </a>
-
-            <div class="nav-links" id="siteNav">
-                <a class="nav-link" href="${root}index.html#about" data-i18n="navAbout">About</a>
-                <a class="nav-link" href="${root}index.html#works" data-i18n="navWorks">Works</a>
-                <a class="nav-link${isBlog ? ' is-active' : ''}"
-                   href="${root}blog/index.html"
-                   data-i18n="navBlog"${
-                     isBlog ? '\n                   aria-current="page"' : ''
-                   }>Blog</a>
-            </div>
-
-            <div class="nav-actions">
-                <button class="icon-button lang-button"
-                        id="langButton"
-                        type="button"
-                        aria-label="Switch language to Chinese"
-                        title="Switch language to Chinese">
-                    <span data-i18n="langButtonText">中文</span>
-                </button>
-                <button class="icon-button theme-button"
-                        id="themeButton"
-                        type="button"
-                        aria-label="Switch to dark mode"
-                        title="Switch to dark mode">
-                    <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <use href="${root}assets/icons.svg#icon-sun"></use>
-                    </svg>
-                    <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                        <use href="${root}assets/icons.svg#icon-moon"></use>
-                    </svg>
-                </button>
-            </div>
-        </nav>
-    </header>`;
-}
-
-function renderFooter(root) {
-  return `    <footer class="site-footer">
-        <div class="footer-inner">
-            <p data-i18n="thanks">Thanks for visiting!</p>
-            <p>
-                <a href="${SOURCE_REPOSITORY}" target="_blank" rel="noopener noreferrer" data-i18n="footerSource">Source on GitHub</a>
-            </p>
-            <p>
-                <span data-i18n="footerCredit">Design adapted from</span>
-                <a href="https://lailai.one" target="_blank" rel="noopener noreferrer">lailai.one</a>
-                (<a href="${root}LICENSES/LAILAI0916-MIT.txt">MIT</a>)
-                <span class="footer-separator" aria-hidden="true">·</span>
-                <a href="${root}THIRD_PARTY_NOTICES.md" data-i18n="footerLicenses">Credits &amp; licenses</a>
-            </p>
-        </div>
-    </footer>`;
-}
-
 function renderTags(tags) {
   return `<div class="blog-tags">${tags
     .map((tag) => `<span class="blog-tag blog-tag--${tag.tone}">${escapeHtml(tag.label)}</span>`)
@@ -553,7 +427,7 @@ ${cards}
 ${renderPaginator(page, totalPages, root)}
         </main>`;
 
-  return `${renderHead({
+  return `${renderSiteHead({
     title: 'Blog | MCSheng',
     description: 'Notes, solutions, and formula derivations by MCSheng.',
     root,
@@ -561,11 +435,11 @@ ${renderPaginator(page, totalPages, root)}
 <body id="top" data-page="blog-index">
     <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
 
-${renderHeader(root, 'blog')}
+${renderSiteHeader(root, 'blog')}
 
 ${main}
 
-${renderFooter(root)}
+${renderSiteFooter(root)}
 </body>
 </html>
 `;
@@ -592,7 +466,7 @@ ${post.html}
             </div>
         </main>`;
 
-  return `${renderHead({
+  return `${renderSiteHead({
     title: `${post.title} | MCSheng`,
     description: post.excerpt,
     katexCss: post.stats.inlineMath + post.stats.displayMath > 0,
@@ -600,11 +474,11 @@ ${post.html}
 <body id="top" data-page="blog-post">
     <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
 
-${renderHeader('../', 'blog')}
+${renderSiteHeader('../', 'blog')}
 
 ${main}
 
-${renderFooter('../')}
+${renderSiteFooter('../')}
 </body>
 </html>
 `;
