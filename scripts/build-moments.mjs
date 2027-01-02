@@ -316,7 +316,7 @@ ${renderSiteHeader('../', 'moments')}
         <header class="moments-hero">
             <div class="moments-hero-copy">
                 <h1 class="moments-title" data-i18n="momentsTitle">Moments</h1>
-                <p class="moments-subtitle" data-i18n="momentsSubtitle">Share life, anytime, anywhere</p>
+                <p class="moments-subtitle" data-i18n="momentsSubtitle">Some thoughts, shares, and fun little things</p>
             </div>
             <span class="moments-count" data-moment-count="${total}">${total} ${countLabel}</span>
         </header>
